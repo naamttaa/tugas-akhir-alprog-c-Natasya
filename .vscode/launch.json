@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/ThinkPad/Desktop/SEMESTER 1/ALPRO/tugas-akhir-alprog-c-natasya/src",
-      "program": "c:/Users/ThinkPad/Desktop/SEMESTER 1/ALPRO/tugas-akhir-alprog-c-natasya/src/build/Debug/outDebug",
+      "cwd": ".",
+      "program": "build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
