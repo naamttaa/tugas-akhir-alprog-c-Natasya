@@ -1,1 +1,0 @@
-# tugas-akhir-alprog-c-Natasya
