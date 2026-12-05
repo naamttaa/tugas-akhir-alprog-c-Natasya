@@ -33,7 +33,7 @@ Agar cakupan tetap realistis dan sesuai ketentuan tugas akhir:
             - int jumlahData = 0: penghitung jumlah data aktif saat ini.
         - Struktur struct RuangKelas:
             - hari[20] (char): nama hari penggunaan ruang.
-            - tanggal[20] (char): tanggal penggunaan ruang.
+            - tanggalBulanTahun[20] (char): tanggal penggunaan ruang.
             - waktuMulai[10] (char): jam mulai.
             - waktuSelesai[10] (char): jam selesai.
             - ruang[30] (char): nama/kode ruang kelas.
@@ -44,5 +44,7 @@ Agar cakupan tetap realistis dan sesuai ketentuan tugas akhir:
     Semua fungsi berada di dalam satu berkas src/main.c:
         - void tambahData Meminta input field RuangKelas dari pengguna dan menyimpannya ke data[jumlahData], lalu menambah jumlahData.
         - void tampilData Menampilkan seluruh isi array data[0..jumlahData-1] atau pesan kosong jika jumlahData == 0.
-        - void cariData Mencari dan menampilkan data berdasarkan input nama ruang kelas (cari).
-        - void
+        - void cariData Mencari dan menampilkan data berdasarkan kecocokan persis nama ruang (strcmp(...) == 0).
+        - void sortingData Mengurutkan array data berdasarkan tanggalBulanTahun lalu waktuMulai menggunakan Bubble Sort, kemudian memanggil tampilData().
+        - void hapusData Menampilkan data, menghapus elemen sesuai nomor pilihan dengan menggeser array ke kiri, lalu mengurangi jumlahData.
+        - int main Menampilkan menu 1–6 pada loop do-while dan menjalankan fungsi sesuai pilihan pengguna.
