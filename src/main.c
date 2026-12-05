@@ -3,10 +3,10 @@
 
 #define MAX 100
 
-// Struktur data penggunaan ruang kelas
+// struktur data
 struct RuangKelas {
     char hari[20];
-    char tanggal[20];
+    char tanggalBulanTahun[20];
     char waktuMulai[10];
     char waktuSelesai[10];
     char ruang[30];
@@ -15,12 +15,12 @@ struct RuangKelas {
     char keterangan[50];
 };
 
-// Array untuk menyimpan data
+// array untuk menyimpan data
 struct RuangKelas data[MAX];
 
 int jumlahData = 0;
 
-// Fungsi menambahkan data
+// fungsi menambahkan data
 void tambahData() {
     if (jumlahData >= MAX) {
         printf("\nData sudah penuh!\n");
@@ -29,28 +29,28 @@ void tambahData() {
 
     printf("\n=== TAMBAH DATA PENGGUNAAN KELAS ===\n");
 
-    printf("Hari              : ");
-    scanf(" %19[^\n]", data[jumlahData].hari);
+    printf("Hari           : ");
+    scanf(" %19[^\n]", data[jumlahData].hari); //%19 untuk membatasi karakter, jadi cuma bisa sampai 19 doang
 
-    printf("Tanggal           : ");
-    scanf(" %19[^\n]", data[jumlahData].tanggal);
+    printf("Tanggal        : ");
+    scanf(" %19[^\n]", data[jumlahData].tanggalBulanTahun);
 
-    printf("Waktu Mulai       : ");
+    printf("Waktu Mulai    : ");
     scanf(" %9s", data[jumlahData].waktuMulai);
 
-    printf("Waktu Selesai     : ");
+    printf("Waktu Selesai  : ");
     scanf(" %9s", data[jumlahData].waktuSelesai);
 
-    printf("Ruang Kelas       : ");
+    printf("Ruang Kelas    : ");
     scanf(" %29[^\n]", data[jumlahData].ruang);
 
-    printf("Mata Kuliah       : ");
+    printf("Mata Kuliah    : ");
     scanf(" %49[^\n]", data[jumlahData].mataKuliah);
 
-    printf("PJ Mata Kuliah    : ");
+    printf("PJ Mata Kuliah : ");
     scanf(" %49[^\n]", data[jumlahData].pj);
 
-    printf("Keterangan        : ");
+    printf("Keterangan     : ");
     scanf(" %49[^\n]", data[jumlahData].keterangan);
 
     jumlahData++;
@@ -58,7 +58,7 @@ void tambahData() {
     printf("\nData berhasil ditambahkan!\n");
 }
 
-// Fungsi menampilkan data
+// fungsi untuk menampilkan data
 void tampilData() {
     int i;
 
@@ -72,7 +72,7 @@ void tampilData() {
     for (i = 0; i < jumlahData; i++) {
         printf("\nData ke-%d\n", i + 1);
         printf("Hari           : %s\n", data[i].hari);
-        printf("Tanggal        : %s\n", data[i].tanggal);
+        printf("Tanggal        : %s\n", data[i].tanggalBulanTahun);
         printf("Waktu          : %s - %s\n",
                data[i].waktuMulai,
                data[i].waktuSelesai);
@@ -84,7 +84,7 @@ void tampilData() {
     }
 }
 
-// Fungsi mencari data berdasarkan ruang kelas
+// fungsi mencari data berdasarkan ruang kelas
 void cariData() {
     char cari[30];
     int i, ditemukan = 0;
@@ -93,10 +93,10 @@ void cariData() {
     scanf(" %29[^\n]", cari);
 
     for (i = 0; i < jumlahData; i++) {
-        if (strcmp(data[i].ruang, cari)) {
+        if (strcmp(data[i].ruang, cari) == 0) {
             printf("\nData ditemukan!\n");
             printf("Hari          : %s\n", data[i].hari);
-            printf("Tanggal       : %s\n", data[i].tanggal);
+            printf("Tanggal       : %s\n", data[i].tanggalBulanTahun);
             printf("Waktu         : %s - %s\n",
                    data[i].waktuMulai,
                    data[i].waktuSelesai);
@@ -114,7 +114,46 @@ void cariData() {
     }
 }
 
-// Fungsi menghapus data
+
+// fungsi sorting berdasarkan tanggal dan waktu
+void sortingData() {
+    int i, j;
+    struct RuangKelas temp;
+
+    if (jumlahData == 0) {
+        printf("\nBelum ada data untuk diurutkan!\n");
+        return;
+    }
+
+    // proses Bubble Sort
+    for (i = 0; i < jumlahData - 1; i++) {
+        for (j = 0; j < jumlahData - i - 1; j++) {
+
+            // Bandingkan tanggal terlebih dahulu
+            int hasil = strcmp(data[j].tanggalBulanTahun,
+                               data[j + 1].tanggalBulanTahun);
+
+            // Jika tanggal sama, bandingkan waktu mulai
+            if (hasil > 0 ||
+                (hasil == 0 &&
+                strcmp(data[j].waktuMulai,
+                       data[j + 1].waktuMulai) > 0)) {
+
+                // Tukar posisi data
+                temp = data[j];
+                data[j] = data[j + 1];
+                data[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\nData berhasil diurutkan!\n");
+
+    // Tampilkan hasil sorting
+    tampilData();
+}
+
+// fungsi untuk menghapus data
 void hapusData() {
     int nomor, i;
 
@@ -141,20 +180,22 @@ void hapusData() {
     printf("Data berhasil dihapus!\n");
 }
 
-// Program utama
+// program utamanya
 int main() {
     int pilihan;
 
     do {
         printf("\n====================================\n");
-        printf(" SISTEM PENCATATAN RUANG KELAS\n");
+        printf("  SISTEM PENCATATAN RUANG KELAS\n");
         printf("====================================\n");
         printf("1. Tambah Data Penggunaan Kelas\n");
         printf("2. Tampilkan Data Penggunaan Kelas\n");
         printf("3. Cari Data Penggunaan Kelas\n");
-        printf("4. Hapus Data Penggunaan Kelas\n");
-        printf("5. Keluar\n");
+        printf("4. Sorting Data (Tanggal & Waktu)\n");
+        printf("5. Hapus Data Penggunaan Kelas\n");
+        printf("6. Keluar\n");
         printf("====================================\n");
+
 
         printf("Pilih menu: ");
         scanf("%d", &pilihan);
@@ -163,29 +204,26 @@ int main() {
             case 1:
                 tambahData();
                 break;
-
             case 2:
                 tampilData();
                 break;
-
             case 3:
                 cariData();
                 break;
-
             case 4:
+                sortingData();
+                break;
+            case 5:
                 hapusData();
                 break;
-
-            case 5:
-                printf("\nTerima kasih!\n");
-                printf("Program selesai.\n");
+            case 6:
+                printf("\nProgram selesai.\n");
                 break;
-
             default:
                 printf("\nPilihan tidak valid!\n");
         }
 
-    } while (pilihan != 5);
+    } while (pilihan != 6);
 
     return 0;
 }
