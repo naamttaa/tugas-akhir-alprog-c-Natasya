@@ -27,30 +27,30 @@ void tambahData() {
         return;
     }
 
-    printf("\n=== TAMBAH DATA PENGGUNAAN KELAS ===\n");
+    printf("\n=== TAMBAH DATA PENGGUNAAN RUANG PERKULIAHAN MKB===\n");
 
-    printf("Hari           : ");
+    printf("Hari                 : ");
     scanf(" %19[^\n]", data[jumlahData].hari); //%19 untuk membatasi karakter, jadi cuma bisa sampai 19 doang
 
-    printf("Tanggal        : ");
+    printf("Tanggal (DD/MM/YYYY) : ");
     scanf(" %19[^\n]", data[jumlahData].tanggalBulanTahun);
 
-    printf("Waktu Mulai    : ");
+    printf("Waktu Mulai (00.00)  : ");
     scanf(" %9s", data[jumlahData].waktuMulai);
 
-    printf("Waktu Selesai  : ");
+    printf("Waktu Selesai (00.00): ");
     scanf(" %9s", data[jumlahData].waktuSelesai);
 
-    printf("Ruang Kelas    : ");
+    printf("Ruang Kelas (MKB 1, MKB 2, MKB 29/30, MKB GD 3)    : ");
     scanf(" %29[^\n]", data[jumlahData].ruang);
 
-    printf("Mata Kuliah    : ");
+    printf("Mata Kuliah          : ");
     scanf(" %49[^\n]", data[jumlahData].mataKuliah);
 
-    printf("PJ Mata Kuliah : ");
+    printf("PJ Mata Kuliah       : ");
     scanf(" %49[^\n]", data[jumlahData].pj);
 
-    printf("Keterangan     : ");
+    printf("Keterangan         : ");
     scanf(" %49[^\n]", data[jumlahData].keterangan);
 
     jumlahData++;
@@ -62,10 +62,10 @@ void tambahData() {
 void tampilData() {
     int i;
 
-    printf("\n=== DAFTAR PENGGUNAAN RUANG KELAS ===\n");
+    printf("\n=== DAFTAR PENGGUNAAN RUANG PERKULIAHAN MKB ===\n");
 
     if (jumlahData == 0) {
-        printf("Belum ada data penggunaan kelas.\n");
+        printf("Belum ada data penggunaan ruangan.\n");
         return;
     }
 
@@ -186,13 +186,13 @@ int main() {
 
     do {
         printf("\n====================================\n");
-        printf("  SISTEM PENCATATAN RUANG KELAS\n");
+        printf("  SISTEM PENCATATAN RUANG PERKULIAHAN MKB\n");
         printf("====================================\n");
-        printf("1. Tambah Data Penggunaan Kelas\n");
-        printf("2. Tampilkan Data Penggunaan Kelas\n");
-        printf("3. Cari Data Penggunaan Kelas\n");
+        printf("1. Tambah Data Penggunaan Ruang\n");
+        printf("2. Tampilkan Data Penggunaan Ruang\n");
+        printf("3. Cari Data Penggunaan Ruang\n");
         printf("4. Sorting Data (Tanggal & Waktu)\n");
-        printf("5. Hapus Data Penggunaan Kelas\n");
+        printf("5. Hapus Data Penggunaan Ruang\n");
         printf("6. Keluar\n");
         printf("====================================\n");
 
