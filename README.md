@@ -71,4 +71,4 @@ RINGKASAN MASALAH
 
 7. Link video presentasi :
 
-8. Keterbatasan program dan sumber pustaka/kode yang digunakan :
+8. Keterbatasan program dan sumber pustaka/kode yang digunakan : hanya bisa mencari dengan nama ruangan
