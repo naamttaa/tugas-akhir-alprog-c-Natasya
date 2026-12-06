@@ -29,7 +29,7 @@ AKHIR FUNGSI
 
 FUNGSI tampilData():
     JIKA jumlahData == 0 MAKA
-        TAMPILKAN "Belum ada data penggunaan kelas."
+        TAMPILKAN "Belum ada data penggunaan ruang perkuliahan MKB."
         KEMBALI
     AKHIR JIKA
     UNTUK i <- 0 SAMPAI jumlahData - 1 LAKUKAN
