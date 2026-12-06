@@ -41,7 +41,7 @@ void tambahData() {
     printf("Waktu Selesai (00.00): ");
     scanf(" %9s", data[jumlahData].waktuSelesai);
 
-    printf("Ruang Kelas (MKB 1, MKB 2, MKB 29/30, MKB GD 3)    : ");
+    printf("Ruang Kelas (MKB 1, MKB 2, RUANG 29)    : ");
     scanf(" %29[^\n]", data[jumlahData].ruang);
 
     printf("Mata Kuliah          : ");
@@ -50,7 +50,7 @@ void tambahData() {
     printf("PJ Mata Kuliah       : ");
     scanf(" %49[^\n]", data[jumlahData].pj);
 
-    printf("Keterangan         : ");
+    printf("Keterangan           : ");
     scanf(" %49[^\n]", data[jumlahData].keterangan);
 
     jumlahData++;
