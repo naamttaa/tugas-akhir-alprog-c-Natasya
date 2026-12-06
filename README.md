@@ -1,19 +1,19 @@
-SISTEM PENCATATAN PENGGUNAAN RUANG PERKULIAHAN MKB
+**SISTEM PENCATATAN PENGGUNAAN RUANG PERKULIAHAN MKB
     Nama  : Natasya Atalia Labita (2602830)
-    Kelas : MKB 1B
+    Kelas : MKB 1B**
 
 RINGKASAN MASALAH 
 1.	Konteks dan Calon Pengguna
-Masalah ini terjadi di gedung atau area ruang perkuliahan kampus yang memiliki beberapa ruang kelas atau ruang kuliah bersama. Calon pengguna utama program ini adalah penanggung jawab jadwal kelas yang perlu merekap penggunaan ruang perkuliahan dan dosen yang ingin melihat jadwal penggunaan ruang perkuliahan.
+    Masalah ini terjadi di gedung atau area ruang perkuliahan kampus yang memiliki beberapa ruang kelas atau ruang kuliah bersama. Calon pengguna utama program ini adalah penanggung jawab jadwal kelas yang perlu merekap penggunaan ruang perkuliahan dan dosen yang ingin melihat jadwal penggunaan ruang perkuliahan.
 
 2.	Masalah dan Cara Penanganan Saat Ini
-Selama ini, pemakaian ruang perkuliahan sering tidak terdata atau tercatat dengan benar, Akibatnya:
+    Selama ini, pemakaian ruang perkuliahan sering tidak terdata atau tercatat dengan benar, Akibatnya:
 •	Waktu penggunaan ruangan yang bertabrakan antar kelas.
 •	Pencarian riwayat pemakaian berdasarkan kode sesi atau nama ruang memakan waktu.
 •	Dosen atau penanggung jawab mata kuliah kesulitan melihat sesi dan durasi mata kuliah yang sedang berlangsung di ruangan perkuliahan.
 
 3.	Solusi dan Manfaat Program
-Program berbasis terminal dalam bahasa C ini membantu mencatat data pemakaian ruang perkuliahan secara terstruktur dan memberikan manfaat berupa:
+    Program berbasis terminal dalam bahasa C ini membantu mencatat data pemakaian ruang perkuliahan secara terstruktur dan memberikan manfaat berupa:
 •	Solusi terstruktur untuk pencatatan pemakaian ruang.
 •	Penjadwalan terurut berdasarkan waktu.
 •	Pemeliharaan data yang ringkas.
