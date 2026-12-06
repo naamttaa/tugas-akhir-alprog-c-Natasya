@@ -71,4 +71,4 @@ Program berbasis terminal dalam bahasa C ini membantu mencatat data pemakaian ru
 
 7. Link video presentasi :
 
-8. Keterbatasan program dan sumber pustaka/kode yang digunakan :
+8. Keterbatasan program dan sumber pustaka/kode yang digunakan : hanya bisa mencari dengan nama ruangan
