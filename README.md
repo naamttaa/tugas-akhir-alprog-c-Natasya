@@ -8,31 +8,18 @@ RINGKASAN MASALAH
 
 2.	Masalah dan Cara Penanganan Saat Ini
     Selama ini, pemakaian ruang perkuliahan sering tidak terdata atau tercatat dengan benar, Akibatnya:
-•	Waktu penggunaan ruangan yang bertabrakan antar kelas.
-•	Pencarian riwayat pemakaian berdasarkan kode sesi atau nama ruang memakan waktu.
-•	Dosen atau penanggung jawab mata kuliah kesulitan melihat sesi dan durasi mata kuliah yang sedang berlangsung di ruangan perkuliahan.
+    • Waktu penggunaan ruangan yang bertabrakan antar kelas.
+    • Pencarian riwayat pemakaian berdasarkan kode sesi atau nama ruang memakan waktu.
+    • Dosen atau penanggung jawab mata kuliah kesulitan melihat sesi dan durasi mata kuliah yang sedang berlangsung di ruangan perkuliahan.
 
 3.	Solusi dan Manfaat Program
     Program berbasis terminal dalam bahasa C ini membantu mencatat data pemakaian ruang perkuliahan secara terstruktur dan memberikan manfaat berupa:
-•	Solusi terstruktur untuk pencatatan pemakaian ruang.
-•	Penjadwalan terurut berdasarkan waktu.
-•	Pemeliharaan data yang ringkas.
-•   Antarmuka terminal yang jelas dan terarah.
+    • Solusi terstruktur untuk pencatatan pemakaian ruang.
+    • Penjadwalan terurut berdasarkan waktu.
+    • Pemeliharaan data yang ringkas.
+    • Antarmuka terminal yang jelas dan terarah.
 
-4.	Batasan Proyek
-•   Penyimpanan masih in-memory: Tidak menggunakan file atau database, sehingga seluruh data terhapus ketika program dihentikan (pilihan 6 atau menutup terminal).
-
-•   Kapasitas statis: Maksimal hanya 100 data (#define MAX 100) karena memakai array statis struct RuangKelas data[MAX].
-
-•   Belum ada validasi bentrok jadwal (konflik ruang & jam): Program belum memeriksa apakah dua entri menggunakan ruang dan tanggalBulanTahun yang sama dengan rentang waktuMulai–waktuSelesai yang saling tumpang tindih.
-
-•   Pencarian terbatas pada satu field (ruang): Belum mendukung pencarian berdasarkan mata kuliah, tanggal, atau penanggung jawab (pj), maupun pencarian sebagian (substring).
-
-•   Pengurutan terbatas pada satu arah dan satu kriteria utama: sortingData() mengurutkan ascending berdasarkan tanggalBulanTahun dan waktuMulai, tanpa opsi descending atau urut berdasarkan nama ruang/mata kuliah.
-
-•   Struktur satu berkas: Seluruh logika berada dalam satu berkas sumber (src/main.c) tanpa pemisahan header (.h) atau modul terpisah.
-
-5.	Rencana Data, Sorting, dan Searching
+4.	Rencana Data, Sorting, dan Searching
     - Struktur Data & Penyimpanan
         - Lokasi berkas: 
             - src/main.c
@@ -50,7 +37,7 @@ RINGKASAN MASALAH
             - pj[50] (char): penanggung jawab mata kuliah.
             - keterangan[50] (char): catatan tambahan.
     - Daftar Fungsi & Lokasinya
-    Semua fungsi berada di dalam satu berkas src/main.c:
+        Semua fungsi berada di dalam satu berkas src/main.c:
         - void tambahData Meminta input field RuangKelas dari pengguna dan menyimpannya ke data[jumlahData], lalu menambah jumlahData.
         - void tampilData Menampilkan seluruh isi array data[0..jumlahData-1] atau pesan kosong jika jumlahData == 0.
         - void cariData Mencari dan menampilkan data berdasarkan kecocokan persis nama ruang (strcmp(...) == 0).
@@ -67,8 +54,103 @@ RINGKASAN MASALAH
         - Catatan format tanggal & waktu: 
         Karena tanggalBulanTahun dan waktuMulai bertipe string (char[]) dan diurutkan dengan strcmp(), urutan karakter akan mengikuti urutan ASCII/alfabet. Jika format tanggal ditulis DD-MM-YYYY (misalnya 01-12-2026 vs 02-11-2026), urutan abjad akan membandingkan karakter pertama (01 vs 02), bukan urutan kalender penuh; format YYYY-MM-DD dan jam HH:MM (dua digit, contoh 08:00 dan 13:30) paling aman agar urutan teks selaras dengan urutan waktu.
 
-6. Link file repo : https://github.com/naamttaa/tugas-akhir-alprog-c-Natasya/tree/main/docs
+6. Compiler
+    Sistem Operasi: Windows 11 (64-bit)
+    Compiler: GCC (MinGW-w64 / TDM-GCC)
+    Code Editor / IDE: Visual Studio Code
 
-7. Link video presentasi :
+7. Perintah compile
+    Buka terminal pada file utama proyek, jalankan perintah berikut :
+    cd 'c:\Users\ThinkPad\Desktop\SEMESTER 1\ALPRO\tugas-akhir-alprog-c-natasya\src\output'
 
-8. Keterbatasan program dan sumber pustaka/kode yang digunakan : hanya bisa mencari dengan nama ruangan
+8. Cara Menjalankan
+    Setelah compile berhasil, jalankan perintah berikut untuk menjalankan program :
+    & .\'main.exe'
+
+9. Contoh penggunaan :
+    Pilih menu: 1
+    === TAMBAH DATA PENGGUNAAN RUANG PERKULIAHAN MKB===
+    Hari                 : kamis
+    Tanggal (DD/MM/YYYY) : 10/12/2026
+    Waktu Mulai (00.00)  : 10.20
+    Waktu Selesai (00.00): 12.00
+    Ruang Kelas (MKB 1, MKB 2, RUANG 29)    : RUANG 29
+    Mata Kuliah          : PAI
+    PJ Mata Kuliah     : Nayaka MKB 1B
+    Keterangan            : -
+    Data berhasil ditambahkan!
+
+    Pilih menu: 1
+    === TAMBAH DATA PENGGUNAAN RUANG PERKULIAHAN MKB===
+    Hari                 : kamis
+    Tanggal (DD/MM/YYYY) : 10/12/2026
+    Waktu Mulai (00.00)  : 13.00
+    Waktu Selesai (00.00): 14.40
+    Ruang Kelas (MKB 1, MKB 2, RUANG 29)    : MKB 2
+    Mata Kuliah          : PKN
+    PJ Mata Kuliah      : Candra MKB 1B
+    Keterangan            : -
+    Data berhasil ditambahkan!
+    
+    Pilih menu: 2
+    === DAFTAR PENGGUNAAN RUANG PERKULIAHAN MKB === 
+    Data ke-1 
+    Hari           : kamis 
+    Tanggal        : 10/12/2026 
+    Waktu          : 10.20 - 12.00 
+    Ruang Kelas    : RUANG 29 
+    Mata Kuliah    : PAI 
+    PJ             : Nayaka MKB 1B 
+    Keterangan     : - 
+    Data ke-2 
+    Hari           : kamis 
+    Tanggal        : 10/12/2026 
+    Waktu          : 13.00 - 14.40 
+    Ruang Kelas    : MKB 2 
+    Mata Kuliah    : PKN 
+    PJ             : Candra MKB 1B 
+    Keterangan     : - 
+
+    Pilih menu: 3
+    Masukkan nama ruang yang dicari: RUANG 29
+    Data ditemukan!
+    Hari          : kamis
+    Tanggal       : 10/12/2026
+    Waktu         : 10.20 - 12.00
+    Ruang         : RUANG 29
+    Mata Kuliah   : PAI
+    PJ            : Nayaka MKB 1B
+    Keterangan    : -
+
+    Pilih menu: 4
+    Data berhasil diurutkan!
+    Data ke-1
+    Hari           : kamis 
+    Tanggal        : 10/12/2026 
+    Waktu          : 10.20 - 12.00 
+    Ruang Kelas    : RUANG 29 
+    Mata Kuliah    : PAI 
+    PJ             : Nayaka MKB 1B 
+    Keterangan     : - 
+    Data ke-2 
+    Hari           : kamis 
+    Tanggal        : 10/12/2026 
+    Waktu          : 13.00 - 14.40 
+    Ruang Kelas    : MKB 2 
+    Mata Kuliah    : PKN 
+    PJ             : Candra MKB 1B 
+    Keterangan     : - 
+
+    Pilih menu: 5
+    Masukkan nomor data yang ingin dihapus: 2
+    Data berhasil dihapus!
+
+10. Link 
+    File repo : https://github.com/naamttaa/tugas-akhir-alprog-c-Natasya/tree/main/docs
+    Video presentasi :
+
+11. Keterbatasan program :
+
+12. Sumber pustaka/kode yang digunakan : 
+    <stdio.h> (Pustaka standar bahasa C untuk operasi input dan output).
+    <strng.h> (Pustaka standar bahasa C yang berisi fungsi-fungsi untuk mengolah dan memanipulasi string (rangkaian karakter berakhiran karakter null '\0'), serta beberapa fungsi manipulasi blok memori).
