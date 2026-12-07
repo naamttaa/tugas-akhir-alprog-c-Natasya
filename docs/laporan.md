@@ -11,4 +11,4 @@
     Dengan adanya program ini, data penggunaan ruang kelas akan menjadi lebih tertata dan dapat di urutkan. Bisa juga mempermudah untuk pencarian data di ruangan tertentu. Sistem ini bekerja seperti membooking suatu ruangan, jadi memasukan data sebelum hari ruangan tsb akan di gunakan. Program ini dapat menghasilkan informasi penggunaan ruangan dengan berurutan.
 
 - Batasan :
-    Saya membuat program ini hanya untuk mahasiswa MKB, Program ini juga hanya bisa mencari dengan nama ruangan saja.
+    Saya membuat program ini hanya untuk mahasiswa MKB karena opsi ruangan yang saya sediakan hanya ruang perkuliahan MKB, Program ini juga hanya bisa mencari dengan nama ruangan saja.
