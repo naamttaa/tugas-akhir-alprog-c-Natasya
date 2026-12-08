@@ -1,3 +1,7 @@
-- Kendala yang saya alami : Pada versi awal fungsi cariData(), kondisi pencocokan strcmp(data[i].ruang, cari) belum mengecek == 0, sehingga hasil pencarian tidak sesuai saat nama ruang sama. Selain itu, pengaturan repositori Git sempat mengalami kendala penempatan .gitignore, pelacakan berkas build/ dan exe, dan penyesuaian remote saat mengunggah progres.
-
-- Upaya perbaikan yang saya lakukan : Kondisi pada cariData() diperbaiki menjadi strcmp(data[i].ruang, cari) == 0, serta penataan .gitignore dan remote Git dirapikan agar berkas proyek terkelola dengan bersih.
+- Langkah awalnya yaitu saya menentukan ide program yang akan saya buat.
+- Mulai merancang pseudocode dan menentukan fungsi apa saja yang saya butuhkan untuk sistem pencatatan ruang perkuliahan MKB.
+- Saya sempat bingung untuk menentukan apa yang bisa di sorting namun pada akhirnya saya membuat program yang men sorting berdasarkan tanggal dan waktu.
+- Saya mulai membuat program sedikit sedikit di codeblock kemudian menyatukannya di vscode.
+- Saat commit ke github, awalnya file .exe saya ikut ter upload. Namun hal ini dapat di atasi dengan .gitignore. saya juga memasukan main.o, build, dan .vscode di .gitignore.
+- Memilih tampilan menu nya saya meminta bantuan pada AI.
+- Lalu pada kode non final saya, saya belum menambahkan pembatasan karakter, sehingga saat saya memasukan kata random yang terdapat perulangan huruf nya banyak, program langsung mengalami error seperti menampilkan secara beruntun terus menerus tanpa berhenti. saat saya menanyakan ke AI, AI menyarankan untuk menambahkan pembatakan karakter di programnya. 
