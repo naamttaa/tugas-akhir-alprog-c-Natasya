@@ -13,8 +13,6 @@
 5. Batasan
     • Penyimpanan masih in-memory: Tidak menggunakan file atau database, sehingga seluruh data terhapus ketika program dihentikan (pilihan 6 atau menutup terminal).
 
-    • Kapasitas statis: Maksimal hanya 100 data (#define MAX 100) karena memakai array statis struct RuangKelas data[MAX].
-
     • Belum ada validasi bentrok jadwal (konflik ruang & jam): Program belum memeriksa apakah dua entri menggunakan ruang dan tanggalBulanTahun yang sama dengan rentang waktuMulai–waktuSelesai yang saling tumpang tindih.
 
     • Pencarian terbatas pada satu field (ruang): Belum mendukung pencarian berdasarkan mata kuliah, tanggal, atau penanggung jawab (pj), maupun pencarian sebagian (substring).
