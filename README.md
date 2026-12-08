@@ -2,24 +2,23 @@
     Nama  : Natasya Atalia Labita (2602830)
     Kelas : MKB 1B**
 
-RINGKASAN MASALAH 
-1.	Konteks dan Calon Pengguna
+**1.	Konteks dan Calon Pengguna**
     Masalah ini terjadi di gedung atau area ruang perkuliahan kampus yang memiliki beberapa ruang kelas atau ruang kuliah bersama. Calon pengguna utama program ini adalah penanggung jawab jadwal kelas yang perlu merekap penggunaan ruang perkuliahan dan dosen yang ingin melihat jadwal penggunaan ruang perkuliahan.
 
-2.	Masalah dan Cara Penanganan Saat Ini
+**2.	Masalah dan Cara Penanganan Saat Ini**
     Selama ini, pemakaian ruang perkuliahan sering tidak terdata atau tercatat dengan benar, Akibatnya:
     • Waktu penggunaan ruangan yang bertabrakan antar kelas.
     • Pencarian riwayat pemakaian berdasarkan kode sesi atau nama ruang memakan waktu.
     • Dosen atau penanggung jawab mata kuliah kesulitan melihat sesi dan durasi mata kuliah yang sedang berlangsung di ruangan perkuliahan.
 
-3.	Solusi dan Manfaat Program
+**3.	Solusi dan Manfaat Program**
     Program berbasis terminal dalam bahasa C ini membantu mencatat data pemakaian ruang perkuliahan secara terstruktur dan memberikan manfaat berupa:
     • Solusi terstruktur untuk pencatatan pemakaian ruang.
     • Penjadwalan terurut berdasarkan waktu.
     • Pemeliharaan data yang ringkas.
     • Antarmuka terminal yang jelas dan terarah.
 
-4.	Rencana Data, Sorting, dan Searching
+**4.	Rencana Data, Sorting, dan Searching**
     - Struktur Data & Penyimpanan
         - Lokasi berkas: 
             - src/main.c
@@ -54,20 +53,20 @@ RINGKASAN MASALAH
         - Catatan format tanggal & waktu: 
         Karena tanggalBulanTahun dan waktuMulai bertipe string (char[]) dan diurutkan dengan strcmp(), urutan karakter akan mengikuti urutan ASCII/alfabet. Jika format tanggal ditulis DD-MM-YYYY (misalnya 01-12-2026 vs 02-11-2026), urutan abjad akan membandingkan karakter pertama (01 vs 02), bukan urutan kalender penuh; format YYYY-MM-DD dan jam HH:MM (dua digit, contoh 08:00 dan 13:30) paling aman agar urutan teks selaras dengan urutan waktu.
 
-6. Compiler
+**5. Compiler**
     Sistem Operasi: Windows 11 (64-bit)
     Compiler: GCC (MinGW-w64 / TDM-GCC)
     Code Editor / IDE: Visual Studio Code
 
-7. Perintah compile
+**6. Perintah compile**
     Buka terminal pada file utama proyek, jalankan perintah berikut :
     cd 'c:\Users\ThinkPad\Desktop\SEMESTER 1\ALPRO\tugas-akhir-alprog-c-natasya\src\output'
 
-8. Cara Menjalankan
+**7. Cara Menjalankan**
     Setelah compile berhasil, jalankan perintah berikut untuk menjalankan program :
     & .\'main.exe'
 
-9. Contoh penggunaan :
+**8. Contoh penggunaan :**
     Pilih menu: 1
     === TAMBAH DATA PENGGUNAAN RUANG PERKULIAHAN MKB===
     Hari                 : kamis
@@ -145,17 +144,15 @@ RINGKASAN MASALAH
     Masukkan nomor data yang ingin dihapus: 2
     Data berhasil dihapus!
 
-10. Link 
+**9. Link **
     File repo : https://github.com/naamttaa/tugas-akhir-alprog-c-Natasya/tree/main/docs
     Video presentasi : https://youtu.be/AUyG--s3SOQ
 
-11. Keterbatasan program :
+**10. Keterbatasan program :**
     • Penyimpanan masih in-memory: Tidak menggunakan file atau database, sehingga seluruh data terhapus ketika program dihentikan (pilihan 6 atau menutup terminal).
-
     • Kapasitas statis: Maksimal hanya 100 data (#define MAX 100) karena memakai array statis struct RuangKelas data[MAX].
-
     • Belum ada validasi bentrok jadwal (konflik ruang & jam): Program belum memeriksa apakah dua entri menggunakan ruang dan tanggalBulanTahun yang sama dengan rentang waktuMulai–waktuSelesai yang saling tumpang tindih.
 
-12. Sumber pustaka/kode yang digunakan : 
+**11. Sumber pustaka/kode yang digunakan :**
     <stdio.h> (Pustaka standar bahasa C untuk operasi input dan output).
     <strng.h> (Pustaka standar bahasa C yang berisi fungsi-fungsi untuk mengolah dan memanipulasi string (rangkaian karakter berakhiran karakter null '\0'), serta beberapa fungsi manipulasi blok memori).
