@@ -13,6 +13,8 @@
 - Batasan :
     Saya membuat program ini hanya untuk mahasiswa MKB karena opsi ruangan yang saya sediakan hanya ruang perkuliahan MKB, Program ini juga hanya bisa mencari dengan nama ruangan saja.
 
-- Kendala yang saya alami : Pada versi awal fungsi cariData(), kondisi pencocokan strcmp(data[i].ruang, cari) belum mengecek == 0, sehingga hasil pencarian tidak sesuai saat nama ruang sama. Selain itu, pengaturan repositori Git sempat mengalami kendala penempatan .gitignore, pelacakan berkas build/ dan exe, dan penyesuaian remote saat mengunggah progres.
+- Kendala yang saya alami : 
+    Pada versi awal fungsi cariData(), kondisi pencocokan strcmp(data[i].ruang, cari) belum mengecek == 0, sehingga hasil pencarian tidak sesuai saat nama ruang sama. Selain itu, pengaturan repositori Git sempat mengalami kendala penempatan .gitignore, pelacakan berkas build/ dan exe, dan penyesuaian remote saat mengunggah progres.
 
-- Upaya perbaikan yang saya lakukan : Kondisi pada cariData() diperbaiki menjadi strcmp(data[i].ruang, cari) == 0, serta penataan .gitignore dan remote Git dirapikan agar berkas proyek terkelola dengan bersih.
+- Upaya perbaikan yang saya lakukan : 
+    Kondisi pada cariData() diperbaiki menjadi strcmp(data[i].ruang, cari) == 0, serta penataan .gitignore dan remote Git dirapikan agar berkas proyek terkelola dengan bersih.
