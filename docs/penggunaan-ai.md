@@ -1,4 +1,4 @@
-Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah referensi tampilan output menu; 
+Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah referensi tampilan output menu dan cara untuk membatasi karakter; 
 bagian yang terpengaruh adalah pada bagian :
  printf("\n====================================\n");
         printf("  SISTEM PENCATATAN RUANG PERKULIAHAN\n");
